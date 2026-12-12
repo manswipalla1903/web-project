@@ -1,0 +1,68 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test your reaction speed with this simple reaction time game.">
+  <title>Reaction Time Tester</title>
+  <link rel="stylesheet" href="style pro1.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="eyebrow">A MINI BRAIN & REFLEX GAME</div>
+      <h1>Reaction <span>Time</span> Tester</h1>
+      <p class="subtitle">How quickly can you react? Tap the box as soon as it turns green.</p>
+    </header>
+
+    <section class="stats" aria-label="Your statistics">
+      <article class="stat-card">
+        <span class="stat-label">LAST REACTION</span>
+        <strong id="last-time">—</strong>
+        <small>milliseconds</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">BEST TIME</span>
+        <strong id="best-time">—</strong>
+        <small>milliseconds</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">ATTEMPTS</span>
+        <strong id="attempts">0</strong>
+        <small>completed rounds</small>
+      </article>
+    </section>
+
+    <section class="game-card">
+      <div class="game-topline">
+        <span class="live-dot"></span>
+        <span id="status-label">READY TO PLAY</span>
+      </div>
+
+      <button id="reaction-area" class="reaction-area ready" type="button">
+        <span class="target-icon" aria-hidden="true">✦</span>
+        <span id="game-message">Click here to start</span>
+        <span id="game-hint">Wait for green, then click as fast as you can</span>
+      </button>
+
+      <p id="feedback" class="feedback" aria-live="polite">
+        Press the box to begin your first round.
+      </p>
+      <button id="reset-button" class="reset-button" type="button">↻ Reset scores</button>
+    </section>
+
+    <section class="instructions">
+      <h2>How to play</h2>
+      <ol>
+        <li>Click the game box to start.</li>
+        <li>Wait until the box changes from blue to green.</li>
+        <li>Click immediately when it turns green.</li>
+        <li>Your reaction time will appear above. Try to beat your best score!</li>
+      </ol>
+    </section>
+
+    <footer>Made with HTML, CSS and JavaScript</footer>
+  </main>
+  <script src="proj1.js"></script>
+</body>
+</html>

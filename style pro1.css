@@ -1,0 +1,144 @@
+ @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #17233d;
+  --muted: #71809b;
+  --blue: #536dfe;
+  --blue-dark: #4058e8;
+  --green: #20b981;
+  --panel: #ffffff;
+  --background: #f3f6ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 42px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #e3eaff 0, transparent 32%),
+    radial-gradient(circle at 90% 85%, #e0f8f0 0, transparent 30%),
+    var(--background);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.app { width: min(760px, 100%); }
+
+.header { text-align: center; margin-bottom: 28px; }
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+h1 {
+  margin: 10px 0 8px;
+  font: 700 clamp(32px, 6vw, 48px)/1.1 'Space Grotesk', sans-serif;
+  letter-spacing: -1.8px;
+}
+h1 span { color: var(--blue); }
+.subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 18px;
+}
+.stat-card, .game-card, .instructions {
+  background: var(--panel);
+  border: 1px solid #e7ebf5;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(37, 55, 105, 0.06);
+}
+.stat-card { padding: 17px 12px; text-align: center; }
+.stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.stat-card strong {
+  display: block;
+  margin: 7px 0 1px;
+  font: 700 27px 'Space Grotesk', sans-serif;
+}
+.stat-card small { color: #9aa5b8; font-size: 11px; }
+
+.game-card { padding: 22px; text-align: center; }
+.game-topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #aab4c7;
+}
+.reaction-area {
+  width: 100%;
+  min-height: 245px;
+  border: 0;
+  border-radius: 14px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: background .22s ease, transform .15s ease, box-shadow .22s ease;
+}
+.reaction-area:focus-visible, button:focus-visible {
+  outline: 4px solid #ffcf5a;
+  outline-offset: 4px;
+}
+.reaction-area:active { transform: scale(.995); }
+.reaction-area.ready { background: linear-gradient(135deg, #6078ff, #455ce8); }
+.reaction-area.waiting { background: linear-gradient(135deg, #f39a48, #e97750); }
+.reaction-area.go { background: linear-gradient(135deg, #20c997, #0fa879); }
+.reaction-area.result { background: linear-gradient(135deg, #273653, #18243b); }
+.target-icon { font-size: 32px; line-height: 1; margin-bottom: 12px; }
+#game-message {
+  font: 700 clamp(22px, 4vw, 30px) 'Space Grotesk', sans-serif;
+}
+#game-hint { margin-top: 9px; font-size: 12px; opacity: .85; }
+.feedback { min-height: 22px; margin: 15px 0 10px; color: var(--muted); font-size: 13px; }
+.reset-button {
+  border: 1px solid #e1e6f1;
+  border-radius: 30px;
+  padding: 9px 17px;
+  color: #5d6b84;
+  background: white;
+  font: 600 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+.reset-button:hover { background: #f5f7ff; }
+.instructions { margin-top: 17px; padding: 19px 22px; }
+.instructions h2 { margin: 0 0 10px; font: 700 17px 'Space Grotesk', sans-serif; }
+.instructions ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+footer { padding: 20px 0 0; text-align: center; color: #9aa5b8; font-size: 11px; }
+
+@media (max-width: 520px) {
+  body { padding: 28px 13px; }
+  .stats { gap: 8px; }
+  .stat-card { padding: 14px 5px; }
+  .stat-card strong { font-size: 22px; }
+  .stat-label { font-size: 9px; letter-spacing: .6px; }
+  .game-card { padding: 15px; }
+  .reaction-area { min-height: 220px; }
+}
